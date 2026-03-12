@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Blackjack Counter</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<h1>Blackjack Counter</h1>
+
+<div class="main-container">
+
+<!-- LEFT PANEL -->
+<div class="left-panel">
+
+<div id="betMessage">Start counting cards</div>
+
+<div class="count-row">
+    <div class="count-box">
+        <span class="label">True Count:</span>
+        <span id="trueCount" class="value">0</span>
+    </div>
+
+    <div class="count-box">
+        <span class="label">Decks:</span>
+        <select id="decks">
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+            <option>4</option>
+            <option>5</option>
+            <option selected>6</option>
+            <option>7</option>
+            <option>8</option>
+        </select>
+    </div>
+</div>
+
+<div class="card-grid">
+    <button class="card red" onclick="addCard('A')">A</button>
+    <button class="card black" onclick="addCard('2')">2</button>
+    <button class="card red" onclick="addCard('3')">3</button>
+    <button class="card black" onclick="addCard('4')">4</button>
+    <button class="card red" onclick="addCard('5')">5</button>
+    <button class="card black" onclick="addCard('6')">6</button>
+    <button class="card red" onclick="addCard('7')">7</button>
+    <button class="card black" onclick="addCard('8')">8</button>
+    <button class="card red" onclick="addCard('9')">9</button>
+    <button class="card black" onclick="addCard('10')">10</button>
+    <button class="card red" onclick="addCard('J')">J</button>
+    <button class="card black" onclick="addCard('Q')">Q</button>
+    <button class="card red" onclick="addCard('K')">K</button>
+    <button class="card win" onclick="win()">WIN</button>
+    <button class="card lose" onclick="lose()">LOSE</button>
+    <button class="card reset" onclick="resetAll()">RESET</button>
+</div>
+
+<!-- Last 5 Cards Display -->
+<div id="lastCardsContainer">
+<strong>Last 5 Cards:</strong> <span id="lastCards">-</span>
+</div>
+
+</div>
+
+<!-- RIGHT PANEL -->
+<div class="right-panel">
+
+<div class="field">
+<label>Currency</label>
+<select id="currency">
+<option>$</option>
+<option>₱</option>
+<option>€</option>
+<option>£</option>
+<option>¥</option>
+<option>₩</option>
+</select>
+</div>
+
+<div class="field">
+<label>Buy-In</label>
+<input type="number" id="buyin" value="1000">
+</div>
+
+<div class="field">
+<label>Goal</label>
+<input type="number" id="goal" value="500">
+</div>
+
+<div class="field">
+<label>Profit</label>
+<input type="text" id="profit" value="0" readonly>
+</div>
+
+<div class="field">
+<label>Unit</label>
+<input type="number" id="betUnit" value="10">
+</div>
+
+<div class="field">
+<label>Bankroll</label>
+<input type="number" id="bankroll" value="1000" readonly>
+</div>
+
+<div id="stopLossMessage"></div>
+<div id="goalMessage"></div>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
